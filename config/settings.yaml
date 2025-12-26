@@ -1,0 +1,74 @@
+# ============================================
+# Competitor Research Scraper Configuration
+# ============================================
+
+# 目标市场配置
+target:
+  platform: "chrome_web_store"  # 插件市场名称
+  base_url: "https://chromewebstore.google.com"
+  search_url: "https://chromewebstore.google.com/search/{keyword}?hl=zh-CN"
+
+# 搜索关键词配置
+search:
+  keywords:
+    - "Etsy"
+  max_items_per_keyword: 100  # 每个关键词抓取的最大插件数量
+
+# 爬虫行为配置
+scraper:
+  # 页面加载超时（毫秒）
+  page_timeout: 60000
+  
+  # 滚动行为
+  scroll:
+    pause_time_range: [2, 4]  # 每次滚动后的随机等待时间（秒）
+    max_scrolls: 50  # 最大滚动次数
+  
+  # 反爬策略
+  anti_detection:
+    enable_stealth: true
+    random_delay_range: [1, 3]  # 随机延时范围（秒）
+    
+  # 错误重试
+  retry:
+    max_attempts: 3  # 最大重试次数
+    backoff_multiplier: 2  # 重试延时倍数（秒）
+
+# 浏览器配置
+browser:
+  headless: true  # 是否无头模式（调试时建议 false，生产环境用 true）
+  viewport:
+    width: 1920
+    height: 1080
+  locale: "zh-CN"  # 浏览器语言
+
+# 数据存储配置
+storage:
+  raw_data_dir: "data/raw"
+  processed_data_dir: "data/processed"
+  export_formats:
+    - "csv"
+    - "excel"
+    - "json"
+  filename_template: "{keyword}_{timestamp}"  # 文件名模板
+
+# 日志配置
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  log_dir: "logs"
+  log_to_file: true
+  log_to_console: true
+
+# 数据字段配置（定义需要抓取的信息）
+fields:
+  required:
+    - "name"          # 插件名称
+    - "url"           # 插件链接
+    - "rating"        # 评分
+    - "user_count"    # 用户数量
+  optional:
+    - "description"   # 描述
+    - "category"      # 分类
+    - "developer"     # 开发者
+    - "last_updated"  # 最后更新时间
+    - "version"       # 版本号

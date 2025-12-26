@@ -1,0 +1,23 @@
+# Core Dependencies
+playwright==1.40.0
+pandas==2.1.4
+openpyxl==3.1.2  # For Excel export support
+
+# Configuration Management
+pyyaml==6.0.1
+python-dotenv==1.0.0
+
+# Utilities
+tqdm==4.66.1  # Progress bar
+fake-useragent==1.4.0  # User-Agent rotation
+
+# Logging & Monitoring
+coloredlogs==15.0.1  # Beautiful console logs
+
+# Data Validation
+jsonschema==4.20.0
+
+# Optional: Data Analysis
+matplotlib==3.8.2
+seaborn==0.13.0
+
